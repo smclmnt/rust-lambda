@@ -1,0 +1,44 @@
+[package]
+name = "sam_clement"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "graphql-api"
+path = "./bin/graphql-api.rs"
+
+[[bin]]
+name = "graphql-playground"
+path = "./bin/graphql-playground.rs"
+
+[package.metadata.lambda.watch.router]
+"/v1" = [
+    { method = "POST", function = "graphql-api" },
+]
+
+[package.metadata.lambda.env]
+RUST_LOG = "sam_clement=debug,error"
+
+[dependencies]
+anyhow = "1.0.98"
+aws-config = "1.8.3"
+aws-sdk-dynamodb = "1.86.0"
+bon = "3.6.5"
+lambda_http = { version = "0.13.0", features = ["anyhow"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.142"
+tokio = { version = "1", features = [ "full" ] }
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.19", features = ["env-filter"] }
+uuid = { version = "1.17.0", features = ["serde", "v7"] }
+mockall = "0.13.1"
+lambda_runtime = { version = "0.14.3", features = ["anyhow" ] }
+tower = { version = "0.5.2", features = ["tokio", "util"] }
+thiserror = "2.0.12"
+async-graphql = { version = "7.0.17", features = ["graphiql"] }
+regex = "1.11.1"
+
+[dev-dependencies]
+pretty_assertions = "1.4.1"
+rstest = "0.26.1"
+
